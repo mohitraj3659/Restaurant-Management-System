@@ -72,12 +72,12 @@ public class Main{
                     }
                     System.out.println("Enter quantity:");
                     int quantity=sc.nextInt();
-                    if(quantity<0){
+                    if(quantity<1){
                         System.out.println("Invalid quantity.");
                     }
                     else{
                         if(items.get(doesExist).getStock()>=quantity){
-                            order.add(new Orders(check,quantity));
+                            order.add(new Orders(check,quantity,items.get(doesExist).getPrice()));
                             items.get(doesExist).updateStock(quantity);
                         }
                         else System.out.println("Not enough Quantity!");
@@ -95,7 +95,8 @@ public class Main{
                     else{
                         System.out.println("Enter Quanity:");
                         int quantity=sc.nextInt();
-                        items.get(doesExist).addItems(quantity);
+                        if(quantity<1) System.out.println("Invalid Quantity");
+                        else items.get(doesExist).addItems(quantity);
                     }
                     System.out.println("*******************");
                     System.out.println();
@@ -127,7 +128,7 @@ public class Main{
                 int check=o.getID();
                 int index=search(items, check);
                 String name=items.get(index).getName();
-                int price=items.get(index).getPrice();
+                int price=o.getPrice();
                 int quantity=o.getQuantity();
                 int cost=price*quantity;
                 System.out.println(name+" | "+price+"x"+quantity+" = "+cost);
@@ -137,5 +138,6 @@ public class Main{
             System.out.println("*******************");
             System.out.println();
         }
+        sc.close();
     }
 }
