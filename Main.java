@@ -1,4 +1,6 @@
 import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
 public class Main{
     public static int search(List<Menu> items,int check){
         for(int i=0;i<items.size();i++){
@@ -9,6 +11,7 @@ public class Main{
     public static void main(String[]args){
         Scanner sc=new Scanner(System.in);
         List<Menu> items=new ArrayList<Menu>();
+        List<Orders> order=new ArrayList<>(); 
         System.out.println("Welcome to Mohit's Restaurant!!");
         while(true){
             System.out.println("Choose:");
@@ -31,6 +34,7 @@ public class Main{
                         break;
                     }
                     System.out.println("Enter item name:");
+                    sc.nextLine();
                     String name=sc.nextLine();
                     System.out.println("Enter price of item: ");
                     int price=sc.nextInt();
@@ -46,12 +50,40 @@ public class Main{
                     }
                     items.add(new Menu(ID,name,price,stock));
                     System.out.println("Item added to menu successfully.");
+                    System.out.println("*******************");
+                    System.out.println();
                 }
                 case 2->{
-                    displayMenu(List<Menu> items);
+                    System.out.println("Restaurant's Special Menu");
+                    for(int i=0;i<items.size();i++){
+                        items.get(i).displayItem();
+                    }
+                    System.out.println("*******************");
+                    System.out.println();
                 }
+                //Order
                 case 3->{
-
+                    System.out.println("Enter ID to order");
+                    int check=sc.nextInt();
+                    int doesExist=search(items, check);
+                    if(doesExist==-1){
+                        System.out.println("Item not found");
+                        break;
+                    }
+                    System.out.println("Enter quantity:");
+                    int quantity=sc.nextInt();
+                    if(quantity<0){
+                        System.out.println("Invalid quantity.");
+                    }
+                    else{
+                        if(items.get(doesExist).getStock()>=quantity){
+                            order.add(new Orders(check,quantity));
+                            items.get(doesExist).updateStock(quantity);
+                        }
+                        else System.out.println("Not enough Quantity!");
+                    }
+                    System.out.println("*******************");
+                    System.out.println();
                 }
                 case 4->{
                     System.out.println("Enter item ID to restock:");
@@ -59,13 +91,14 @@ public class Main{
                     int doesExist=search(items, check);
                     if(doesExist==-1){
                         System.out.println("Item not found");
-                        break;
                     }
                     else{
                         System.out.println("Enter Quanity:");
                         int quantity=sc.nextInt();
-                        list.get(doesExist).addItems(quantity);
+                        items.get(doesExist).addItems(quantity);
                     }
+                    System.out.println("*******************");
+                    System.out.println();
                 }
                 case 5->{
                     System.out.println("Enter ID to search:");
@@ -73,16 +106,36 @@ public class Main{
                     int doesExist=search(items, check);
                     if(doesExist==-1){
                         System.out.println("Item not found");
-                        break;
                     }
                     else{
-                        list.get(doesExist).displayItem();
+                        items.get(doesExist).displayItem();
                     }
+                    System.out.println("*******************");
+                    System.out.println();
                 }
                 default->{
                     System.out.println("Invalid selection!!");
+                    System.out.println("*******************");
+                    System.out.println();
                 }
             }
+        }
+        if(order.size()>0){
+            int total=0;
+            System.out.println("Your orders:");
+            for(Orders o:order){
+                int check=o.getID();
+                int index=search(items, check);
+                String name=items.get(index).getName();
+                int price=items.get(index).getPrice();
+                int quantity=o.getQuantity();
+                int cost=price*quantity;
+                System.out.println(name+" | "+price+"x"+quantity+" = "+cost);
+                total+=cost;
+            }
+            System.out.println("Total Bill = $"+total);
+            System.out.println("*******************");
+            System.out.println();
         }
     }
 }
